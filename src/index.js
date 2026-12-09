@@ -313,7 +313,7 @@ async function serveBlog(request, env, url) {
 
 function xmlEsc(s) { return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&apos;"); }
 async function serveSitemap(request, env) {
-  const origin = SITE_ORIGIN
+  const origin = SITE_ORIGIN;
   if (sitemapMemoryCache.xml && sitemapMemoryCache.expiresAt > Date.now()) {
     return new Response(sitemapMemoryCache.xml, {
       headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" }
@@ -327,21 +327,23 @@ async function serveSitemap(request, env) {
     const indexResponse = await fetch("https://raw.githubusercontent.com/Avdhesh-khutar/calcusite/main/content/blog/index.json", { headers: { "User-Agent": "CalcusitePublic/1.0" } });
     if (!indexResponse.ok) throw new Error("Blog index unavailable: " + indexResponse.status);
     const manifest = await indexResponse.json();
-    const slugs = Array.isArray(manifest.articles) ? manifest.articles.filter(validSlug) : [];
+    const slugs = Array.isArray(manifest.articles) ? [...new Set(manifest.articles.filter(validSlug))] : [];
     const entries = await Promise.all(slugs.map(async slug => {
-      try {
-        const articleResponse = await fetch("https://raw.githubusercontent.com/Avdhesh-khutar/calcusite/main/content/blog/" + encodeURIComponent(slug) + ".md", { headers: { "User-Agent": "CalcusitePublic/1.0" } });
-        if (!articleResponse.ok) throw new Error("Blog article fetch failed: " + articleResponse.status);
-        const p = blogParse(await articleResponse.text(), slug);
-        if (p.published === false || p.published === "false") return null;
-        return { loc: origin + "/blog/" + encodeURIComponent(slug), lastmod: /^\d{4}-\d{2}-\d{2}$/.test(String(p.updated)) ? p.updated : "", changefreq: "monthly", priority: "0.6" };
-      } catch { return null; }
+      const articleResponse = await fetch("https://raw.githubusercontent.com/Avdhesh-khutar/calcusite/main/content/blog/" + encodeURIComponent(slug) + ".md", { headers: { "User-Agent": "CalcusitePublic/1.0" } });
+      if (!articleResponse.ok) throw new Error("Blog article fetch failed for " + slug + ": " + articleResponse.status);
+      const p = blogParse(await articleResponse.text(), slug);
+      if (p.published === false || p.published === "false") return null;
+      return { loc: origin + "/blog/" + encodeURIComponent(slug), lastmod: /^\\d{4}-\\d{2}-\\d{2}$/.test(String(p.updated)) ? p.updated : "", changefreq: "monthly", priority: "0.6" };
     }));
     urls.push(...entries.filter(Boolean));
   } catch (error) {
-    console.error("Could not load blog sitemap entries", error);
+    console.error("Could not build complete blog sitemap", error);
+    return new Response("Sitemap temporarily unavailable. Please retry shortly.", {
+      status: 503,
+      headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store", "retry-after": "60" }
+    });
   }
-  const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
+  const xml = '<?xml version="1.0" encoding="UTF-8"?>\\n' +
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
     urls.map(u => '<url><loc>' + xmlEsc(u.loc) + '</loc>' + (u.lastmod ? '<lastmod>' + u.lastmod + '</lastmod>' : '') +
       '<changefreq>' + u.changefreq + '</changefreq><priority>' + u.priority + '</priority></url>').join("") +
