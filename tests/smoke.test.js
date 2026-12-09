@@ -1268,6 +1268,9 @@ test('blog listing returns retryable 503 instead of caching an incomplete articl
 
 test('Worker adds HSTS on HTTPS responses', () => {
   assert.match(worker, /Strict-Transport-Security", "max-age=15552000"/);
+  assert.match(worker, /Content-Security-Policy/);
+  assert.match(worker, /object-src 'none'/);
+  assert.match(worker, /frame-ancestors 'none'/);
 });
 
 
