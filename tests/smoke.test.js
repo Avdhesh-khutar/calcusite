@@ -1272,3 +1272,21 @@ test('blog listing returns retryable 503 instead of caching an incomplete articl
 test('Worker adds HSTS on HTTPS responses', () => {
   assert.match(worker, /Strict-Transport-Security", "max-age=15552000"/);
 });
+
+
+test('calculator SEO landing pages have unique metadata, canonical URLs and app links', () => {
+  assert.match(worker, /const CALCULATOR_PAGES = \[/);
+  assert.match(worker, /function calculatorSeoHtml\(page\)/);
+  assert.match(worker, /function serveCalculatorPages\(pathname\)/);
+  assert.match(worker, /applicationCategory/);
+  assert.match(worker, /href=\\"\/\#\/calc\//);
+  for (const slug of ['emi-calculator','sip-calculator','bmi-calculator','gst-calculator','age-calculator','fd-calculator','ppf-calculator','percentage-calculator','discount-calculator','cagr-calculator']) {
+    assert.ok(worker.includes('slug: "' + slug + '"'), 'SEO page exists: ' + slug);
+  }
+  assert.match(worker, /origin \+ "\/calculators"[,\s\S]*CALCULATOR_PAGES\.map/);
+});
+
+test('calculator SEO paths are routed through the Worker before static asset fallback', () => {
+  assert.match(worker, /url\.pathname === "\/calculators"[\s\S]*serveCalculatorPages\(url\.pathname\)/);
+  assert.match(read('wrangler.jsonc'), /"\/calculators", "\/calculators\/\*"/);
+});
