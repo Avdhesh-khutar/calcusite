@@ -56,9 +56,10 @@ jobs:
             rm -f "$headers" "$body"
           done
 
-      - name: Measure live mobile PageSpeed
+      - name: Measure live mobile performance with Lighthouse
         continue-on-error: true
         run: |
           set -euo pipefail
-          curl --silent --show-error --fail --max-time 120 "https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=https%3A%2F%2Fcalcusite.in&strategy=mobile&category=performance&category=accessibility&category=seo" -o /tmp/calcusite-pagespeed.json
-          node --input-type=module -e "import fs from 'node:fs'; const d=JSON.parse(fs.readFileSync('/tmp/calcusite-pagespeed.json','utf8')); for (const [k,v] of Object.entries(d.lighthouseResult?.categories||{})) console.log(k+': '+Math.round(v.score*100)+'/100'); if(!d.lighthouseResult?.categories) process.exit(1)"
+          google-chrome --version
+          npx --yes lighthouse@12.8.2 https://calcusite.in --only-categories=performance,accessibility,seo --output=json --output-path=/tmp/calcusite-lighthouse.json --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage"
+          node --input-type=module -e "import fs from 'node:fs'; const d=JSON.parse(fs.readFileSync('/tmp/calcusite-lighthouse.json','utf8')); for (const [k,v] of Object.entries(d.categories||{})) console.log(k+': '+Math.round(v.score*100)+'/100'); if(!d.categories) process.exit(1)"
