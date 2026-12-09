@@ -193,6 +193,36 @@ test('sitemap lists published Markdown articles and excludes unpublished ones', 
   }
 });
 
+test('blog invalid and missing article URLs return a real 404 response', async () => {
+  const workerFactory = new Function(worker.replace('export default {', 'const worker = {') + '; return worker;');
+  const app = workerFactory();
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response('Not found', { status: 404 });
+  try {
+    const malformed = await app.fetch(new Request('https://calcusite.in/blog/%E0%A4%A'), {});
+    assert.equal(malformed.status, 404);
+    const missing = await app.fetch(new Request('https://calcusite.in/blog/does-not-exist'), {});
+    assert.equal(missing.status, 404);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test('blog article upstream outages and blog index outages return 503, not indexable 200 pages', async () => {
+  const workerFactory = new Function(worker.replace('export default {', 'const worker = {') + '; return worker;');
+  const app = workerFactory();
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response('Temporary upstream failure', { status: 503 });
+  try {
+    const article = await app.fetch(new Request('https://calcusite.in/blog/temporary-guide'), {});
+    assert.equal(article.status, 503);
+    const listing = await app.fetch(new Request('https://calcusite.in/blog?refresh=1'), {});
+    assert.equal(listing.status, 503);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
 test('production EMI calculation reconciles totals with the amortization schedule', () => {
   const start = html.indexOf('function loan(P,r,m){');
   const end = html.indexOf('\nconst C=[', start);
