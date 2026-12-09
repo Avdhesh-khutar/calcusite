@@ -36,3 +36,21 @@ jobs:
 
       - name: Deploy Worker and static assets
         run: npx wrangler deploy
+
+      - name: Verify live production routes
+        run: |
+          set -euo pipefail
+          for path in / /robots.txt /sitemap.xml /blog /calculators /calculators/emi-calculator /calculators/sip-calculator /calculators/bmi-calculator /calculators/gst-calculator /calculators/age-calculator /calculators/fd-calculator /calculators/ppf-calculator /calculators/percentage-calculator /calculators/discount-calculator /calculators/cagr-calculator; do
+            headers="$(mktemp)"
+            body="$(mktemp)"
+            status="$(curl --silent --show-error --location --max-time 30 --output "$body" --dump-header "$headers" --write-out '%{http_code}' "https://calcusite.in$path")"
+            echo "$path -> HTTP $status"
+            test "$status" = "200"
+            grep -qi '^strict-transport-security:' "$headers"
+            case "$path" in
+              /robots.txt) grep -q 'Sitemap: https://calcusite.in/sitemap.xml' "$body" ;;
+              /sitemap.xml) grep -q '/calculators/emi-calculator' "$body" ;;
+              /calculators/emi-calculator) grep -q 'EMI Calculator' "$body"; grep -q 'rel="canonical"' "$body" ;;
+            esac
+            rm -f "$headers" "$body"
+          done
