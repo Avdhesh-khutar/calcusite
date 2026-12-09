@@ -276,7 +276,20 @@ async function serveBlog(request, env, url) {
      let slugs=[];
      try { const response=await fetch("https://raw.githubusercontent.com/Avdhesh-khutar/calcusite/main/content/blog/index.json",{headers:{"User-Agent":"CalcusitePublic/1.0"}}); if(!response.ok)throw new Error("Blog index unavailable: "+response.status); const manifest=await response.json(); slugs=Array.isArray(manifest.articles)?manifest.articles.filter(validSlug):[]; }
      catch(e){return blogHtml("Blog temporarily unavailable",'<section class="intro"><h1>Blog temporarily unavailable</h1><p>We are recovering the article list. Please try again shortly.</p></section>',"Calcusite guides and resources","","",503);}
-     const loaded=await Promise.all(slugs.map(async slug=>{try{const articleResponse=await fetch("https://raw.githubusercontent.com/Avdhesh-khutar/calcusite/main/content/blog/"+encodeURIComponent(slug)+".md",{headers:{"User-Agent":"CalcusitePublic/1.0"}});if(!articleResponse.ok)throw new Error("Blog article fetch failed: "+articleResponse.status);const raw=await articleResponse.text();const p=blogParse(raw,slug);if(p.published===false||p.published==="false")return null;return {...p,slug};}catch{return null;}}));
+     let loaded;
+     try {
+       loaded=await Promise.all(slugs.map(async slug=>{
+         const articleResponse=await fetch("https://raw.githubusercontent.com/Avdhesh-khutar/calcusite/main/content/blog/"+encodeURIComponent(slug)+".md",{headers:{"User-Agent":"CalcusitePublic/1.0"}});
+         if(!articleResponse.ok)throw new Error("Blog article fetch failed for "+slug+": "+articleResponse.status);
+         const raw=await articleResponse.text();
+         const p=blogParse(raw,slug);
+         if(p.published===false||p.published==="false")return null;
+         return {...p,slug};
+       }));
+     } catch(e) {
+       console.error("Could not build complete blog listing",e);
+       return blogHtml("Blog temporarily unavailable",'<section class="intro"><h1>Blog temporarily unavailable</h1><p>The complete article list could not be loaded. Please try again shortly.</p></section>',"Calcusite guides and resources","","",503);
+     }
      posts=loaded.filter(Boolean).sort((a,b)=>String(b.updated).localeCompare(String(a.updated)));
      blogListingMemoryCache={expiresAt:Date.now()+5*60*1000,posts};
    }
@@ -364,6 +377,7 @@ function withSecurityHeaders(response) {
   headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
   headers.set("X-Frame-Options", "DENY");
   headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+  headers.set("Strict-Transport-Security", "max-age=15552000");
   return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
 }
 
