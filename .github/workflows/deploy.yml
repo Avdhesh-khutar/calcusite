@@ -47,6 +47,7 @@ jobs:
             echo "$path -> HTTP $status"
             test "$status" = "200"
             grep -qi '^strict-transport-security:' "$headers"
+            grep -qi '^content-security-policy:' "$headers"
             case "$path" in
               /robots.txt) grep -q 'Sitemap: https://calcusite.in/sitemap.xml' "$body" ;;
               /sitemap.xml) grep -q '/calculators/emi-calculator' "$body" ;;
