@@ -333,7 +333,7 @@ async function serveSitemap(request, env) {
       if (!articleResponse.ok) throw new Error("Blog article fetch failed for " + slug + ": " + articleResponse.status);
       const p = blogParse(await articleResponse.text(), slug);
       if (p.published === false || p.published === "false") return null;
-      return { loc: origin + "/blog/" + encodeURIComponent(slug), lastmod: /^\\d{4}-\\d{2}-\\d{2}$/.test(String(p.updated)) ? p.updated : "", changefreq: "monthly", priority: "0.6" };
+      return { loc: origin + "/blog/" + encodeURIComponent(slug), lastmod: /^\d{4}-\d{2}-\d{2}$/.test(String(p.updated)) ? p.updated : "", changefreq: "monthly", priority: "0.6" };
     }));
     urls.push(...entries.filter(Boolean));
   } catch (error) {
