@@ -1288,5 +1288,5 @@ test('calculator SEO landing pages have unique metadata, canonical URLs and app 
 
 test('calculator SEO paths are routed through the Worker before static asset fallback', () => {
   assert.match(worker, /url\.pathname === "\/calculators"[\s\S]*serveCalculatorPages\(url\.pathname\)/);
-  assert.match(read('wrangler.jsonc'), /"\/calculators", "\/calculators\/\*"/);
+  assert.match(read('wrangler.jsonc'), /run_worker_first\\s*:\\s*\\[\\s*\"\\/\\*\"/);
 });
