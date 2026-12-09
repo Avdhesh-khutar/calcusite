@@ -364,7 +364,8 @@ async function serveSitemap(request, env) {
   const urls = [
     { loc: origin + "/", changefreq: "weekly", priority: "1.0" },
     { loc: origin + "/blog", changefreq: "weekly", priority: "0.8" },
-    { loc: origin + "/calculators", changefreq: "weekly", priority: "0.9" },\n    ...CALCULATOR_PAGES.map(page => ({ loc: origin + "/calculators/" + page.slug, changefreq: "monthly", priority: "0.7" }))
+    { loc: origin + "/calculators", changefreq: "weekly", priority: "0.9" },
+    ...CALCULATOR_PAGES.map(page => ({ loc: origin + "/calculators/" + page.slug, changefreq: "monthly", priority: "0.7" }))
   ];
   try {
     const indexResponse = await fetch("https://raw.githubusercontent.com/Avdhesh-khutar/calcusite/main/content/blog/index.json", { headers: { "User-Agent": "CalcusitePublic/1.0" } });
