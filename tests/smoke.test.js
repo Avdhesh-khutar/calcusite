@@ -1279,7 +1279,7 @@ test('calculator SEO landing pages have unique metadata, canonical URLs and app 
   assert.match(worker, /function calculatorSeoHtml\(page\)/);
   assert.match(worker, /function serveCalculatorPages\(pathname\)/);
   assert.match(worker, /applicationCategory/);
-  assert.match(worker, /href="\\/#\\/calc\\//);
+  assert.ok(worker.includes('href="/#/calc/'));
   for (const slug of ['emi-calculator','sip-calculator','bmi-calculator','gst-calculator','age-calculator','fd-calculator','ppf-calculator','percentage-calculator','discount-calculator','cagr-calculator']) {
     assert.ok(worker.includes('slug: "' + slug + '"'), 'SEO page exists: ' + slug);
   }
