@@ -363,7 +363,8 @@ async function serveSitemap(request, env) {
   }
   const urls = [
     { loc: origin + "/", changefreq: "weekly", priority: "1.0" },
-    { loc: origin + "/blog", changefreq: "weekly", priority: "0.8" },\n    { loc: origin + "/calculators", changefreq: "weekly", priority: "0.9" },\n    ...CALCULATOR_PAGES.map(page => ({ loc: origin + "/calculators/" + page.slug, changefreq: "monthly", priority: "0.7" }))
+    { loc: origin + "/blog", changefreq: "weekly", priority: "0.8" },
+    { loc: origin + "/calculators", changefreq: "weekly", priority: "0.9" },\n    ...CALCULATOR_PAGES.map(page => ({ loc: origin + "/calculators/" + page.slug, changefreq: "monthly", priority: "0.7" }))
   ];
   try {
     const indexResponse = await fetch("https://raw.githubusercontent.com/Avdhesh-khutar/calcusite/main/content/blog/index.json", { headers: { "User-Agent": "CalcusitePublic/1.0" } });
@@ -418,7 +419,7 @@ export default {
       response = serveRobots();
     } else if (url.pathname === "/sitemap.xml") {
       response = await serveSitemap(request, env);
-    } else if (url.pathname.startsWith("/api/admin/")) {
+    } else if (url.pathname === "/calculators" || url.pathname === "/calculators/" || url.pathname.startsWith("/calculators/")) {\n      response = serveCalculatorPages(url.pathname);\n    } else if (url.pathname.startsWith("/api/admin/"))
       response = await adminApi(request, env, url);
     } else if (url.pathname === "/blog" || url.pathname === "/blog/" || url.pathname.startsWith("/blog/")) {
       try {
