@@ -106,6 +106,7 @@ These checks require access to the live Cloudflare and Google Search Console das
 - The Admin Panel writes Markdown articles directly to the repository's `main` branch.
 - Drafts are stored with `published: false`; published articles are included in public blog routes and the sitemap.
 - The Admin API uses signed, HttpOnly, Secure, SameSite=Strict session cookies.
+- The production Cloudflare zone enforces HTTPS redirects and a TLS 1.2 minimum; TLS 1.3 is enabled. Keep these settings aligned with any future hostname or origin changes.
 - Worker responses apply baseline browser security headers (content-type sniffing protection, referrer policy, frame protection, and restricted camera/microphone/location permissions).
 - The web manifest provides basic install metadata; installability and appearance should still be checked on target mobile browsers.
 - Automated Admin tests mock GitHub API responses. They validate code paths but do not prove that live Cloudflare secrets are configured or that the latest Worker has been deployed.
