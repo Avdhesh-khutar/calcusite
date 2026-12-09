@@ -419,7 +419,9 @@ export default {
       response = serveRobots();
     } else if (url.pathname === "/sitemap.xml") {
       response = await serveSitemap(request, env);
-    } else if (url.pathname === "/calculators" || url.pathname === "/calculators/" || url.pathname.startsWith("/calculators/")) {\n      response = serveCalculatorPages(url.pathname);\n    } else if (url.pathname.startsWith("/api/admin/"))
+    } else if (url.pathname === "/calculators" || url.pathname === "/calculators/" || url.pathname.startsWith("/calculators/")) {
+      response = serveCalculatorPages(url.pathname);
+    } else if (url.pathname.startsWith("/api/admin/")) {
       response = await adminApi(request, env, url);
     } else if (url.pathname === "/blog" || url.pathname === "/blog/" || url.pathname.startsWith("/blog/")) {
       try {
