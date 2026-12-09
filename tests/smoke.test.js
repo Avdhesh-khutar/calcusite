@@ -1260,3 +1260,15 @@ test('admin API rejects cross-origin browser POSTs and preflights', async () => 
   assert.equal(goodOptions.status, 204);
   assert.equal(goodOptions.headers.get('access-control-allow-origin'), 'https://calcusite.in');
 });
+
+
+test('blog listing returns retryable 503 instead of caching an incomplete article list', () => {
+  assert.match(worker, /Could not build complete blog listing/);
+  assert.match(worker, /The complete article list could not be loaded/);
+  assert.match(worker, /blogHtml\("Blog temporarily unavailable"[\s\S]*?503\)/);
+  assert.doesNotMatch(worker, /catch\{return null;\}/);
+});
+
+test('Worker adds HSTS on HTTPS responses', () => {
+  assert.match(worker, /Strict-Transport-Security", "max-age=15552000"/);
+});
