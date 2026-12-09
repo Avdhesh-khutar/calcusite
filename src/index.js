@@ -343,7 +343,7 @@ async function serveSitemap(request, env) {
       headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store", "retry-after": "60" }
     });
   }
-  const xml = '<?xml version="1.0" encoding="UTF-8"?>\\n' +
+  const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
     urls.map(u => '<url><loc>' + xmlEsc(u.loc) + '</loc>' + (u.lastmod ? '<lastmod>' + u.lastmod + '</lastmod>' : '') +
       '<changefreq>' + u.changefreq + '</changefreq><priority>' + u.priority + '</priority></url>').join("") +
