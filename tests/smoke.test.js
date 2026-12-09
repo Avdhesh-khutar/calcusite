@@ -193,6 +193,28 @@ test('sitemap lists published Markdown articles and excludes unpublished ones', 
   }
 });
 
+test('sitemap returns a retryable 503 instead of caching incomplete results when an article fetch fails', async () => {
+  const workerFactory = new Function(worker.replace('export default {', 'const worker = {') + '; return worker;');
+  const app = workerFactory();
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async (input) => {
+    const url = new URL(typeof input === 'string' ? input : input.url);
+    if (url.hostname === 'raw.githubusercontent.com' && url.pathname.endsWith('/content/blog/index.json')) {
+      return new Response(JSON.stringify({ articles: ['known-guide'] }), { status: 200, headers: { 'content-type': 'application/json' } });
+    }
+    return new Response('Temporary upstream failure', { status: 503 });
+  };
+  try {
+    const response = await app.fetch(new Request('https://calcusite.in/sitemap.xml'), {});
+    assert.equal(response.status, 503);
+    assert.equal(response.headers.get('cache-control'), 'no-store');
+    assert.equal(response.headers.get('retry-after'), '60');
+    assert.match(await response.text(), /Sitemap temporarily unavailable/);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
 test('blog invalid and missing article URLs return a real 404 response', async () => {
   const workerFactory = new Function(worker.replace('export default {', 'const worker = {') + '; return worker;');
   const app = workerFactory();
