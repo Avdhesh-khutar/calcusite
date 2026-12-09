@@ -268,14 +268,14 @@ function injectArticleAds(html) {
  if (!b) out.unshift(banner); if (!n) out.push(native); return out.join('');
 }
 async function serveBlog(request, env, url) {
- let path; try { path=decodeURIComponent(url.pathname); } catch { return blogHtml("Invalid URL", '<section class="intro"><h1>Invalid URL</h1><a href="/blog">Browse articles</a></section>'); }
+ let path; try { path=decodeURIComponent(url.pathname); } catch { return blogHtml("Invalid URL", '<section class="intro"><h1>Invalid URL</h1><a href="/blog">Browse articles</a></section>', "Calcusite guides and resources", "", "", 404); }
  if(path==="/blog"||path==="/blog/"){
    let posts=[];
    if(blogListingMemoryCache.posts&&blogListingMemoryCache.expiresAt>Date.now()){posts=blogListingMemoryCache.posts;}
    else {
      let slugs=[];
      try { const response=await fetch("https://raw.githubusercontent.com/Avdhesh-khutar/calcusite/main/content/blog/index.json",{headers:{"User-Agent":"CalcusitePublic/1.0"}}); if(!response.ok)throw new Error("Blog index unavailable: "+response.status); const manifest=await response.json(); slugs=Array.isArray(manifest.articles)?manifest.articles.filter(validSlug):[]; }
-     catch(e){return blogHtml("Blog temporarily unavailable",'<section class="intro"><h1>Blog temporarily unavailable</h1><p>We are recovering the article list. Please try again shortly.</p></section>');}
+     catch(e){return blogHtml("Blog temporarily unavailable",'<section class="intro"><h1>Blog temporarily unavailable</h1><p>We are recovering the article list. Please try again shortly.</p></section>',"Calcusite guides and resources","","",503);}
      const loaded=await Promise.all(slugs.map(async slug=>{try{const articleResponse=await fetch("https://raw.githubusercontent.com/Avdhesh-khutar/calcusite/main/content/blog/"+encodeURIComponent(slug)+".md",{headers:{"User-Agent":"CalcusitePublic/1.0"}});if(!articleResponse.ok)throw new Error("Blog article fetch failed: "+articleResponse.status);const raw=await articleResponse.text();const p=blogParse(raw,slug);if(p.published===false||p.published==="false")return null;return {...p,slug};}catch{return null;}}));
      posts=loaded.filter(Boolean).sort((a,b)=>String(b.updated).localeCompare(String(a.updated)));
      blogListingMemoryCache={expiresAt:Date.now()+5*60*1000,posts};
