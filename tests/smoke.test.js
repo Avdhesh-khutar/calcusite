@@ -75,7 +75,7 @@ test('unpublished blog articles are excluded from public routes and sitemap', ()
   assert.match(worker, /Disallow: \/admin\//);
 });
 test('blog pages use the canonical production host for canonical and Open Graph metadata', () => {
-  assert.match(worker, /function blogHtml\(title, content, description="Calcusite guides and resources", canonicalUrl="", updated=""\)/);
+  assert.match(worker, /function blogHtml\(title, content, description="Calcusite guides and resources", canonicalUrl="", updated="", status=200\)/);
   assert.match(worker, /SITE_ORIGIN \+ "\/blog"/);
   assert.match(worker, /SITE_ORIGIN \+ "\/blog\/" \+ encodeURIComponent\(slug\)/);
   assert.match(worker, /property="og:url" content=/);
@@ -188,6 +188,36 @@ test('sitemap lists published Markdown articles and excludes unpublished ones', 
     assert.match(articleHtml, /property="og:url" content="https:\/\/calcusite\.in\/blog\/age-calculator-guide"/);
     assert.match(articleHtml, /"@type":"BlogPosting"/);
     assert.match(articleHtml, /type="application\/ld\+json"/);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test('blog invalid and missing article URLs return a real 404 response', async () => {
+  const workerFactory = new Function(worker.replace('export default {', 'const worker = {') + '; return worker;');
+  const app = workerFactory();
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response('Not found', { status: 404 });
+  try {
+    const malformed = await app.fetch(new Request('https://calcusite.in/blog/%E0%A4%A'), {});
+    assert.equal(malformed.status, 404);
+    const missing = await app.fetch(new Request('https://calcusite.in/blog/does-not-exist'), {});
+    assert.equal(missing.status, 404);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test('blog article upstream outages and blog index outages return 503, not indexable 200 pages', async () => {
+  const workerFactory = new Function(worker.replace('export default {', 'const worker = {') + '; return worker;');
+  const app = workerFactory();
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response('Temporary upstream failure', { status: 503 });
+  try {
+    const article = await app.fetch(new Request('https://calcusite.in/blog/temporary-guide'), {});
+    assert.equal(article.status, 503);
+    const listing = await app.fetch(new Request('https://calcusite.in/blog?refresh=1'), {});
+    assert.equal(listing.status, 503);
   } finally {
     globalThis.fetch = originalFetch;
   }
