@@ -58,7 +58,7 @@ main{max-width:1180px;margin:auto;padding:16px}
 .bub{position:absolute;top:-24px;right:60px;background:#fff;color:var(--pri2);font-size:12px;font-weight:700;padding:8px 12px;border-radius:12px;white-space:nowrap}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px}
-.st b{font-size:24px;display:block}.st small{color:var(--mut)}
+.st b{font-size:24px;display:block}.st small{color:var(--tx)}
 h2{font-size:18px;margin:22px 0 10px;display:flex;justify-content:space-between;align-items:center}
 h2 a{font-size:13px;color:var(--pri)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
@@ -107,7 +107,7 @@ th,td{text-align:right;padding:7px 8px;border-bottom:1px solid var(--bd)}th:firs
 .chip:hover{border-color:var(--pri);color:var(--pri)}
 footer{background:#0a1a4a;color:#c9d6ff;margin-top:40px;padding:28px 16px;font-size:13px}
 .ft{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-footer a{display:block;margin:3px 0;opacity:.85}footer a:hover{opacity:1}
+footer a{display:flex;align-items:center;min-height:24px;padding:4px 0;margin:3px 0;opacity:.85}footer a:hover{opacity:1}
 #ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:30}
 #sb{position:fixed;top:0;bottom:0;left:0;width:290px;max-width:85vw;background:#0a1a4a;color:#fff;z-index:31;transform:translateX(-100%);transition:transform .25s;padding:calc(16px + env(safe-area-inset-top,0px)) 14px 16px;overflow:auto}
 #sb.open{transform:none}#sb.open~#ov,body.so #ov{display:block}
@@ -134,6 +134,10 @@ nav{display:none}.hero{background:linear-gradient(120deg,#07124a,#1448d6 70%,#0e
 #form input,#form select{box-sizing:border-box}
 @media print{header,footer,.acts,#sb{display:none!important}}
 .sidebar-brand{display:flex;align-items:center;min-width:0;flex:1;padding:5px 7px;background:#fff;border:1px solid #dbeafe;border-radius:12px;box-shadow:0 3px 12px rgba(2,132,199,.16)}.sidebar-brand img{display:block;width:190px;max-width:100%;height:auto;object-fit:contain;filter:none}
+/* Accessibility: keep the closed mobile drawer out of the focus and accessibility trees. */
+#sb{visibility:hidden}#sb.open{visibility:visible}@media(min-width:821px){#sb{visibility:visible}}
+/* Keep footer links comfortably tappable and statistic labels readable in both themes. */
+.st small{color:var(--tx)}footer a{min-height:24px;padding:4px 0}
 </style>
 <script defer data-cfasync="false" src="https://afders.org/1/3271eabbd331ba6ab09389cecd0004de"></script>
 </head>
