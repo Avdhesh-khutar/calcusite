@@ -387,11 +387,10 @@ async function serveSitemap(request, env) {
     }));
     urls.push(...entries.filter(Boolean));
   } catch (error) {
-    console.error("Could not build complete blog sitemap", error);
-    return new Response("Sitemap temporarily unavailable. Please retry shortly.", {
-      status: 503,
-      headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store", "retry-after": "60" }
-    });
+    // Keep the core sitemap available even if the optional blog manifest or an
+    // individual article cannot be fetched temporarily. Static pages (including
+    // scheme and calculator landing pages) must remain discoverable by crawlers.
+    console.error("Could not add blog entries to sitemap; serving core URLs", error);
   }
   const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
