@@ -26,6 +26,7 @@
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1127;--card:#111b38;--tx:#e8eeff;--mut:#93a1c6;--bd:#223059;--soft:#18264d}}
 :root[data-theme="dark"]{--bg:#0a1127;--card:#111b38;--tx:#e8eeff;--mut:#93a1c6;--bd:#223059;--soft:#18264d}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
+.skip-link{position:fixed;top:8px;left:8px;z-index:1000;padding:10px 14px;background:var(--card);color:var(--tx);border:2px solid var(--pri);border-radius:8px;transform:translateY(-160%)}.skip-link:focus{transform:translateY(0)}
 *,*:before,*:after{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5}
 a{color:inherit;text-decoration:none}
@@ -137,13 +138,14 @@ nav{display:none}.hero{background:linear-gradient(120deg,#07124a,#1448d6 70%,#0e
 <script defer data-cfasync="false" src="https://afders.org/1/3271eabbd331ba6ab09389cecd0004de"></script>
 </head>
 <body>
-<aside id="sb"></aside><div id="ov"></div>
+<a class="skip-link" href="#app">Skip to main content</a>
+<aside id="sb" aria-label="Main menu" aria-hidden="false"></aside><div id="ov" aria-hidden="true"></div>
 <header><div class="hd">
-<button class="ib" id="burger" aria-label="Menu">☰</button>
+<button type="button" class="ib" id="burger" aria-label="Open menu" aria-controls="sb" aria-expanded="false">☰</button>
 <a class="logo" href="#/" aria-label="Calcusite home"><img src="/calcusite-logo.svg" alt="Calcusite — Smart Calculators for a Smarter You" width="210" height="47"></a>
-<nav id="nav"><a href="#/" data-r="home">Home</a><a href="#/calcs" data-r="calcs">All Calculators</a><a href="#/cats" data-r="cats">Categories</a><a href="#/ai" data-r="ai">AI Assistant<span class="new">New</span></a><a href="#/history" data-r="history">History</a><a href="/blog">Blog</a></nav>
+<nav id="nav" aria-label="Primary navigation"><a href="#/" data-r="home">Home</a><a href="#/calcs" data-r="calcs">All Calculators</a><a href="#/cats" data-r="cats">Categories</a><a href="#/ai" data-r="ai">AI Assistant<span class="new">New</span></a><a href="#/history" data-r="history">History</a><a href="/blog">Blog</a></nav>
 <div class="sw"><input id="q" placeholder="Search calculators…  (press / )" autocomplete="off" aria-label="Search"><div id="sug"></div></div>
-<select id="cur" class="cs" aria-label="Currency"></select><button class="ib th" id="theme" aria-label="Toggle theme">🌓</button>
+<select id="cur" class="cs" aria-label="Currency"></select><button type="button" class="ib th" id="theme" aria-label="Toggle colour theme" aria-pressed="false">🌓</button>
 </div></header>
 <div id="adsterra-top-banner" aria-label="Advertisement" style="width:calc(100% - 24px);max-width:728px;min-height:90px;margin:12px auto;text-align:center;overflow:hidden">
   <div style="font-size:11px;color:var(--mut);margin-bottom:4px">Advertisement</div>
@@ -158,7 +160,7 @@ nav{display:none}.hero{background:linear-gradient(120deg,#07124a,#1448d6 70%,#0e
 </script>
 <script defer src="https://bicea.org/22/8fc9499aa21ec4a6a0a8267f548e5669"></script>
 </div>
-<main id="app"></main>
+<main id="app" tabindex="-1"></main>
 
 <div id="adsterra-native-slot" aria-label="Sponsored content" style="width:100%;max-width:760px;margin:20px auto;padding:12px;text-align:center;overflow:hidden">
   <div style="font-size:11px;color:var(--mut);margin-bottom:6px">Sponsored</div>
@@ -201,7 +203,7 @@ nav{display:none}.hero{background:linear-gradient(120deg,#07124a,#1448d6 70%,#0e
 <div><b>Categories</b><a href="#/cat/Financial">Financial</a><a href="#/cat/Health">Health</a><a href="#/cat/Education">Education</a><a href="#/cat/Tax%20%26%20GST">Tax &amp; GST</a></div>
 <div><b>Resources</b><a href="#/about">About Us</a><a href="#/contact">Contact Us</a><a href="#/privacy">Privacy Policy</a><a href="#/terms">Terms of Use</a><a href="#/disclaimer">Disclaimer</a></div></div>
 <div style="text-align:center;margin-top:20px;opacity:.7">© 2026 Calcusite AI. All rights reserved.</div></footer>
-<div id="bn"><a href="#/" data-r="home">🏠<small>Home</small></a><a href="#/calcs" data-r="calcs">▦<small>Calculators</small></a><a href="#/ai" data-r="ai" class="mid" aria-label="AI">🤖</a><a href="#/history" data-r="history">🕘<small>History</small></a><a href="#" id="more">☰<small>More</small></a></div><div id="toast"></div>
+<nav id="bn" aria-label="Mobile navigation"><a href="#/" data-r="home">🏠<small>Home</small></a><a href="#/calcs" data-r="calcs">▦<small>Calculators</small></a><a href="#/ai" data-r="ai" class="mid" aria-label="AI">🤖</a><a href="#/history" data-r="history">🕘<small>History</small></a><a href="#" id="more">☰<small>More</small></a></nav><div id="toast" role="status" aria-live="polite"></div>
 <script>
 const $=s=>document.querySelector(s);
 const CURS={INR:['₹','en-IN'],USD:['$','en-US'],EUR:['€','en-IE'],GBP:['£','en-GB'],AED:['AED ','en-US'],SAR:['SAR ','en-US'],CAD:['C$','en-CA'],AUD:['A$','en-AU'],SGD:['S$','en-SG'],JPY:['¥','en-US'],CNY:['CN¥','en-US'],NPR:['Rs ','en-US'],BDT:['৳','en-US'],PKR:['Rs ','en-US']};
@@ -333,10 +335,10 @@ const mv=(id,after)=>{const x=C.splice(C.findIndex(c=>c.id==id),1)[0];C.splice(C
 const CATS=[['Financial','🏛️'],['Health','❤️'],['Education','🎓'],['Unit & Conversion','🔄'],['Date & Time','📅'],['Tax & GST','🧾'],['Math Tools','🔢'],['Other Tools','⚙️']];
 const byId=id=>C.find(c=>c.id==id);
 let favs=store.get('favs',[]);
-const item=c=>`<a class="card it" href="#/calc/${c.id}"><span class="ic">${c.ic}</span><span><b>${c.n}</b><small>${c.d}</small></span><button class="fav" data-f="${c.id}" aria-label="Favourite">${favs.includes(c.id)?'★':'☆'}</button><span class="arr">→</span></a>`;
+const item=c=>`<a class="card it" href="#/calc/${c.id}"><span class="ic" aria-hidden="true">${c.ic}</span><span><b>${c.n}</b><small>${c.d}</small></span><button type="button" class="fav" data-f="${c.id}" aria-label="${favs.includes(c.id)?'Remove '+c.n+' from favourites':'Add '+c.n+' to favourites'}" aria-pressed="${favs.includes(c.id)}">${favs.includes(c.id)?'★':'☆'}</button><span class="arr" aria-hidden="true">→</span></a>`;
 const KC=['#1d5de8','#e5309a','#8b5cf6','#0ea5e9','#f5a524','#10a76b','#ef4444','#64708f'];
 const catCard=([n,i],k)=>{const l=C.filter(c=>c.cat==n);return`<a class="card cc" style="--k:${KC[k%8]}" href="#/cat/${encodeURIComponent(n)}"><span class="ch"><span class="ic" style="background:color-mix(in srgb,var(--k) 15%,transparent)">${i}</span><b>${n}</b><span class="arr" style="background:var(--k)">→</span></span><small>${l.slice(0,3).map(c=>c.n.replace(' Calculator','')).join(' · ')}</small><small class="cn">${l.length} calculators</small></a>`};
-const donut=p=>{const t=p.reduce((a,x)=>a+Math.max(0,x[1]),0)||1;let o=0;const R=52,L=2*Math.PI*R;return`<svg viewBox="0 0 140 140" width="150" style="display:block;margin:10px auto"><g transform="rotate(-90 70 70)" fill="none" stroke-width="22">${p.map(x=>{const l=Math.max(0,x[1])/t*L,s=`<circle cx="70" cy="70" r="${R}" stroke="${x[2]}" stroke-dasharray="${l} ${L-l}" stroke-dashoffset="${-o}"/>`;o+=l;return s}).join('')}</g></svg><div class="leg">${p.map(x=>`<span><i style="background:${x[2]}"></i>${x[0]} ${(x[1]/t*100).toFixed(0)}%</span>`).join('')}</div>`};
+const donut=p=>{const t=p.reduce((a,x)=>a+Math.max(0,x[1]),0)||1;let o=0;const R=52,L=2*Math.PI*R;return`<svg aria-hidden="true" focusable="false" viewBox="0 0 140 140" width="150" style="display:block;margin:10px auto"><g transform="rotate(-90 70 70)" fill="none" stroke-width="22">${p.map(x=>{const l=Math.max(0,x[1])/t*L,s=`<circle cx="70" cy="70" r="${R}" stroke="${x[2]}" stroke-dasharray="${l} ${L-l}" stroke-dashoffset="${-o}"/>`;o+=l;return s}).join('')}</g></svg><div class="leg">${p.map(x=>`<span><i style="background:${x[2]}"></i>${x[0]} ${(x[1]/t*100).toFixed(0)}%</span>`).join('')}</div>`};
 function sliderMax(f){const label=String(f[1]||'').toLowerCase(),v=Math.abs(Number(f[2])||0);if(/interest rate|rate \(|return \(|percent|percentage|tax rate|gst|vat|discount|commission|attendance|cgpa|score|weightage|hike/.test(label))return 100;if(/tenure|months|time period|years|age/.test(label))return /month/.test(label)?600:100;if(/height/.test(label))return 250;if(/weight \(/.test(label))return 300;if(/marks|total classes|classes attended/.test(label))return Math.max(1000,v*2,100);if(/temperature|celsius|fahrenheit/.test(label))return 1000;if(/loan amount|amount \(₹\)|principal|investment|deposit|price|salary|cost price|fuel cost/.test(label))return 10000000;return Math.max(100,v*10,1000)}
 function sliderStep(f){const label=String(f[1]||'').toLowerCase();if(/interest rate|rate \(|return \(|percent|percentage|tax rate|gst|vat|discount|commission|cgpa/.test(label))return 0.1;if(/tenure|months|years|age|marks|classes/.test(label))return 1;if(/weight \(|height/.test(label))return 0.5;return 100}
 const pages={
@@ -357,7 +359,7 @@ calc(id){const c=byId(id);if(!c)return'<div class="card">Calculator not found. <
  return`<div class="crumb"><a href="#/">Home</a> › <a href="#/cat/${encodeURIComponent(c.cat)}">${c.cat}</a> › ${c.n}</div>
 <div class="cg"><div class="card"><h2 style="margin-top:0">${c.ic} ${c.n}</h2><p class="calc-intro">${c.d}</p><div id="form">${c.f.map(f=>`<label for="f_${f[0]}">${f[1].replace('₹',CURS[CU][0].trim())}</label>${/(tenure|time period|months unpaid|years of service|years to retirement|years in retirement|years to|^years$)/i.test(f[1])?'<div class="duration-unit"><span>Duration unit</span><select id="unit_'+f[0]+'" aria-label="Duration unit for '+f[1]+'"><option value="months" '+(/month/i.test(f[1])?'selected':'')+'>Months</option><option value="years" '+(!/month/i.test(f[1])?'selected':'')+'>Years</option></select></div>':''}${f[3]?`<select id="f_${f[0]}">${f[3].map((o,i)=>`<option value="${i}" ${i==f[2]?'selected':''}>${o}</option>`).join('')}</select>`:`<input id="f_${f[0]}" type="${f[4]||'number'}" step="any" value="${f[2]}">${(f[4]||'number')==='number'?'<div class="field-range"><input class="amount-range" id="range_'+f[0]+'" type="range" min="0" max="'+sliderMax(f)+'" step="'+sliderStep(f)+'" value="'+Math.max(0,Math.min(sliderMax(f),Number(f[2])||0))+'" aria-label="Adjust '+f[1]+'"><div class="range-scale"><span>0</span><span>'+sliderMax(f).toLocaleString('en-IN')+'</span></div></div>':''}`}`).join('')}</div>
 <div class="acts"><button class="btn" id="calc">Calculate</button><button class="btn g" id="reset">Reset</button></div></div>
-<div class="card res"><h2 style="margin-top:0">Result</h2><div id="res"></div><div class="acts"><button class="btn g" id="copy">Copy</button><button class="btn g" onclick="print()">Print</button><button class="btn g" id="share">Share</button></div></div></div>
+<div class="card res"><h2 style="margin-top:0">Result</h2><div id="res" role="status" aria-live="polite" aria-atomic="true"></div><div class="acts"><button class="btn g" id="copy">Copy</button><button class="btn g" onclick="print()">Print</button><button class="btn g" id="share">Share</button></div></div></div>
 <div class="card" id="tbl" style="margin-top:16px;display:none"></div>
 <h2>Related</h2><div class="grid">${C.filter(x=>x.cat==c.cat&&x.id!=c.id).slice(0,3).map(item).join('')}</div>`},
 ai(){return`<div class="card"><h2 style="margin-top:0">🤖 AI Assistant <span class="new">New</span></h2><p style="color:var(--mut);margin:0">Ask any calculation or math question in plain Hindi/English — try “10 lakh loan EMI for 5 years” or “(250*4)+18%”.</p>
@@ -573,9 +575,9 @@ function bindAI(){
 function homeInit(){const u=()=>{const P=+$('#m_p').value||0,r=+$('#m_r').value||0,n=+$('#m_n').value||0;$('#m_o').textContent=n>0&&P>0?rs(emiF(P,r,n*12)):'—'};document.querySelectorAll('.mini input').forEach(e=>e.oninput=u);u();$('#hsf').onsubmit=e=>{e.preventDefault();const v=$('#hs').value.trim();if(v)location.hash='#/search/'+encodeURIComponent(v)}}
 function contactInit(){$('#cf').onsubmit=e=>{e.preventDefault();location.href='mailto:contact@calcusite.com?subject='+encodeURIComponent('Message from '+$('#cn').value)+'&body='+encodeURIComponent($('#cm').value)}}
 // router + sidebar
-function sidebar(r){$('#sb').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><a class="logo sidebar-brand" href="#/" aria-label="Calcusite home"><img src="/calcusite-logo.svg" alt="Calcusite" width="190" height="43"></a><button class="ib" id="cl" aria-label="Close" style="background:none;color:#fff;border-color:#35509a">✕</button></div>
+function sidebar(r){$('#sb').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><a class="logo sidebar-brand" href="#/" aria-label="Calcusite home"><img src="/calcusite-logo.svg" alt="Calcusite" width="190" height="43"></a><button type="button" class="ib" id="cl" aria-label="Close menu" style="background:none;color:#fff;border-color:#35509a">✕</button></div>
 ${[['Dashboard','#/','home','🏠'],['All Calculators','#/calcs','calcs','▦'],['AI Assistant','#/ai','ai','🤖'],...CATS.map(c=>[c[0],'#/cat/'+encodeURIComponent(c[0]),'cat:'+c[0],c[1]]),['History','#/history','history','🕘'],['Blog & Guides','/blog','blog','📚']].map(x=>`<a href="${x[1]}" class="${r==x[2]?'on':''}"><span>${x[3]}&nbsp; ${x[0]}</span>${x[0]=='AI Assistant'?'<span class="new">New</span>':'<span>›</span>'}</a>`).join('')}<div class="try"><b>🤖 Calcusite AI</b><br>Ask anything, get instant calculations &amp; answers!<a class="btn" href="#/ai">Try AI Assistant</a></div>`;$('#cl').onclick=closeSb}
-const closeSb=()=>{$('#sb').classList.remove('open');$('#ov').style.display='none'};
+const closeSb=()=>{$('#sb').classList.remove('open');$('#sb').setAttribute('aria-hidden','true');$('#ov').style.display='none';$('#ov').setAttribute('aria-hidden','true');$('#burger').setAttribute('aria-expanded','false');$('#burger').setAttribute('aria-label','Open menu')};
 function route(){
  const app=$('#app'),nativeAd=document.getElementById('adsterra-native-slot'),largeAd=document.getElementById('adsterra-300x250-slot'),topAd=document.getElementById('adsterra-top-banner');
  // Restore ad slots before rerendering the SPA so navigation never deletes them.
@@ -602,20 +604,20 @@ function route(){
  else if(key==='search')pageTitle='Search: '+decodeURIComponent(a||'');
  document.title=pageTitle+' | Calcusite AI';
  window.scrollTo(0,0);
- document.querySelectorAll('#nav a,#bn a').forEach(x=>x.classList.toggle('on',x.dataset.r==key));
+ document.querySelectorAll('#nav a,#bn a').forEach(x=>{const active=x.dataset.r==key;x.classList.toggle('on',active);if(active)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
  sidebar(key=='cat'?'cat:'+decodeURIComponent(a):key);closeSb();
  if(key=='calc')initCalc(a);if(key=='ai')bindAI();if(key=='home')$('#hgo').onclick=()=>{window.pre=$('#hq').value;location.hash='#/ai'};if(key=='home')homeInit();if(key=='contact')contactInit();
  const cl=$('#clr');if(cl)cl.onclick=e=>{e.preventDefault();store.set('hist',[]);route()}}
-document.addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f){e.preventDefault();e.stopPropagation();const i=f.dataset.f;favs=favs.includes(i)?favs.filter(x=>x!=i):[...favs,i];store.set('favs',favs);f.textContent=favs.includes(i)?'★':'☆';toast(favs.includes(i)?'Added to favourites':'Removed')}},true);
-$('#burger').onclick=()=>{$('#sb').classList.add('open');$('#ov').style.display='block'};$('#ov').onclick=closeSb;$('#more').onclick=e=>{e.preventDefault();$('#burger').click()};
+document.addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f){e.preventDefault();e.stopPropagation();const i=f.dataset.f;favs=favs.includes(i)?favs.filter(x=>x!=i):[...favs,i];store.set('favs',favs);f.textContent=favs.includes(i)?'★':'☆';f.setAttribute('aria-pressed',String(favs.includes(i)));f.setAttribute('aria-label',(favs.includes(i)?'Remove ':'Add ')+(byId(i)?.n||'calculator')+' '+(favs.includes(i)?'from':'to')+' favourites');toast(favs.includes(i)?'Added to favourites':'Removed')}},true);
+$('#burger').onclick=()=>{$('#sb').classList.add('open');$('#sb').setAttribute('aria-hidden','false');$('#ov').style.display='block';$('#ov').setAttribute('aria-hidden','false');$('#burger').setAttribute('aria-expanded','true');$('#burger').setAttribute('aria-label','Close menu');$('#cl').focus()};$('#ov').onclick=closeSb;$('#more').onclick=e=>{e.preventDefault();$('#burger').click()};
 const q=$('#q'),sug=$('#sug');
 q.oninput=()=>{const l=q.value?find(q.value).slice(0,5):[];sug.style.display=l.length?'block':'none';sug.innerHTML=l.map(c=>`<a href="#/calc/${c.id}">${c.ic} ${c.n}</a>`).join('')};
 q.onkeydown=e=>{if(e.key=='Enter'&&q.value){location.hash='#/search/'+encodeURIComponent(q.value);sug.style.display='none'}};
 sug.onclick=()=>{sug.style.display='none';q.value=''};
 document.addEventListener('keydown',e=>{if(e.key=='/'&&!/INPUT|SELECT/.test(document.activeElement.tagName)){e.preventDefault();q.focus()}});
-$('#theme').onclick=()=>{const d=document.documentElement,dark=d.dataset.theme?d.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;d.dataset.theme=dark?'light':'dark';store.set('theme',d.dataset.theme)};
+$('#theme').onclick=()=>{const d=document.documentElement,dark=d.dataset.theme?d.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;d.dataset.theme=dark?'light':'dark';$('#theme').setAttribute('aria-pressed',String(d.dataset.theme==='dark'));store.set('theme',d.dataset.theme)};
 $('#cur').innerHTML=Object.keys(CURS).map(k=>`<option value="${k}" ${k==CU?'selected':''}>${k} ${CURS[k][0].trim()}</option>`).join('');$('#cur').onchange=e=>{CU=e.target.value;try{localStorage.setItem('cu',CU)}catch(x){}route()};
-const th=store.get('theme',null);if(th)document.documentElement.dataset.theme=th;
+const th=store.get('theme',null);if(th){document.documentElement.dataset.theme=th;$('#theme').setAttribute('aria-pressed',String(th==='dark'))}
 addEventListener('hashchange',route);route();
 </script>
 <script defer data-cfasync="false" src="https://bicea.org/14/53d98504c810b3128fd13027aa5053db"></script>
