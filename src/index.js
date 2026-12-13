@@ -422,6 +422,16 @@ function withSecurityHeaders(response) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    // Enforce one canonical origin for every route. Redirect legacy HTTP and www
+    // requests before asset/Worker routing so Google consolidates signals on HTTPS.
+    if (url.protocol !== "https:" || url.hostname.toLowerCase() === "www.calcusite.in") {
+      url.protocol = "https:";
+      url.hostname = "calcusite.in";
+      return new Response(null, {
+        status: 301,
+        headers: { "Location": url.toString(), "Cache-Control": "public, max-age=3600" }
+      });
+    }
     let response;
     if (url.pathname === "/robots.txt") {
       response = serveRobots();
