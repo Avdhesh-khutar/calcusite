@@ -367,6 +367,10 @@ async function serveSitemap(request, env) {
     { loc: origin + "/calculators", changefreq: "weekly", priority: "0.9" },
     { loc: origin + "/cm-kamal-yojana/", changefreq: "weekly", priority: "0.8" },
     { loc: origin + "/sarkari-yojana-up/", changefreq: "weekly", priority: "0.8" },
+    { loc: origin + "/vridhavastha-pension-up/", changefreq: "monthly", priority: "0.7" },
+    { loc: origin + "/vidhwa-pension-up/", changefreq: "monthly", priority: "0.7" },
+    { loc: origin + "/divyang-pension-up/", changefreq: "monthly", priority: "0.7" },
+    { loc: origin + "/kanya-sumangala-yojana-up/", changefreq: "monthly", priority: "0.7" },
     ...CALCULATOR_PAGES.map(page => ({ loc: origin + "/calculators/" + page.slug, changefreq: "monthly", priority: "0.7" }))
   ];
   try {
