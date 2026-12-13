@@ -366,6 +366,7 @@ async function serveSitemap(request, env) {
     { loc: origin + "/blog", changefreq: "weekly", priority: "0.8" },
     { loc: origin + "/calculators", changefreq: "weekly", priority: "0.9" },
     { loc: origin + "/cm-kamal-yojana/", changefreq: "weekly", priority: "0.8" },
+    { loc: origin + "/sarkari-yojana-up/", changefreq: "weekly", priority: "0.8" },
     ...CALCULATOR_PAGES.map(page => ({ loc: origin + "/calculators/" + page.slug, changefreq: "monthly", priority: "0.7" }))
   ];
   try {
