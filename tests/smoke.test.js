@@ -74,6 +74,17 @@ test('unpublished blog articles are excluded from public routes and sitemap', ()
   assert.match(worker, /sitemapMemoryCache\.expiresAt > Date\.now\(\)/);
   assert.match(worker, /Disallow: \/admin\//);
 });
+test('Worker redirects HTTP and www requests to the single canonical HTTPS host', () => {
+  assert.match(worker, /url\.protocol !== "https:" \|\| url\.hostname\.toLowerCase\(\) === "www\.calcusite\.in"/);
+  assert.match(worker, /url\.protocol = "https:"/);
+  assert.match(worker, /url\.hostname = "calcusite\.in"/);
+  assert.match(worker, /status: 301/);
+  assert.match(worker, /"Location": url\.toString\(\)/);
+});
+test('sitemap remains available with core URLs if optional blog manifest fetch fails', () => {
+  assert.match(worker, /Keep the core sitemap available even if the optional blog manifest/);
+  assert.doesNotMatch(worker, /Sitemap temporarily unavailable\. Please retry shortly\./);
+});
 test('blog pages use the canonical production host for canonical and Open Graph metadata', () => {
   assert.match(worker, /function blogHtml\(title, content, description="Calcusite guides and resources", canonicalUrl="", updated="", status=200\)/);
   assert.match(worker, /SITE_ORIGIN \+ "\/blog"/);
